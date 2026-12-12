@@ -86,6 +86,7 @@ export class App implements OnInit {
   }
 
   ngOnInit() {
+    fetch(`${API}/health`).catch(() => {});
     let saved: string | null = null;
     try {
       saved = localStorage.getItem('theme');
@@ -128,7 +129,7 @@ export class App implements OnInit {
           this.authError.set(
             typeof err.error?.message === 'string' && err.error.message
               ? err.error.message
-              : 'Could not reach the server. Is the backend running?'
+              : 'The server may be waking up (free hosting). Please try again in a minute.'
           );
         }
       });
