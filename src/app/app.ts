@@ -51,6 +51,7 @@ export class App implements OnInit {
   authBusy = signal(false);
   authUsername = '';
   authPassword = '';
+  authInvite = '';
 
   // Chat state
   conversations = signal<Conversation[]>([]);
@@ -116,7 +117,7 @@ export class App implements OnInit {
     this.authError.set('');
 
     this.http
-      .post<{ token: string; username: string }>(`${API}/auth/${this.authMode()}`, { username, password })
+      .post<{ token: string; username: string }>(`${API}/auth/${this.authMode()}`, { username, password, inviteCode: this.authInvite })
       .subscribe({
         next: res => {
           this.authBusy.set(false);

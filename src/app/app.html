@@ -26,7 +26,9 @@
     <input class="auth-input" type="password" placeholder="Password"
       [attr.autocomplete]="authMode() === 'login' ? 'current-password' : 'new-password'" [(ngModel)]="authPassword"
       (keydown.enter)="submitAuth()" />
-
+    @if (authMode() === 'register') {
+    <input class="auth-input" placeholder="Invite code" [(ngModel)]="authInvite" (keydown.enter)="submitAuth()" />
+    }
     @if (authError()) {
     <div class="auth-error">{{ authError() }}</div>
     }
